@@ -269,9 +269,13 @@ export function Viewport3D({ onEngineReady }: Viewport3DProps) {
   const reductionRounded = Math.round(mesh.stats.reductionPercent);
 
   return (
-    <main className="relative flex-1 min-w-0 min-h-0 overflow-hidden bg-[#090b10]">
+    <main
+      aria-label="3D Voxel Viewport"
+      className="relative flex-1 min-w-0 min-h-0 overflow-hidden bg-[#090b10] select-none"
+    >
       <canvas
         ref={canvasRef}
+        aria-label={`Interactive 3D voxel canvas showing ${sceneName}`}
         onContextMenu={(e) => e.preventDefault()}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
@@ -284,9 +288,12 @@ export function Viewport3D({ onEngineReady }: Viewport3DProps) {
       {/* Subtle Top-Left Scene & Hover Coordinate Chip */}
       <div className="pointer-events-none absolute top-3 left-3 flex items-center gap-2">
         <div className="flex items-center gap-2 rounded-lg border border-white/10 bg-[#090b10]/70 px-2.5 py-1 text-[11px] backdrop-blur-md">
-          <span className="h-1.5 w-1.5 rounded-full bg-amber-400 shadow-[0_0_8px_#f59e0b]" />
+          <span
+            aria-hidden="true"
+            className="h-1.5 w-1.5 rounded-full bg-amber-400 shadow-[0_0_8px_#f59e0b]"
+          />
           <span className="font-medium text-slate-100">{sceneName}</span>
-          <span className="text-white/20">|</span>
+          <span className="text-white/20" aria-hidden="true">|</span>
           <span className="font-mono text-[10px] uppercase tracking-wider text-sky-300">
             {activeTool}
           </span>
@@ -294,7 +301,7 @@ export function Viewport3D({ onEngineReady }: Viewport3DProps) {
 
         {hoverCoord && (
           <div className="hidden items-center gap-1.5 rounded-lg border border-white/10 bg-[#090b10]/70 px-2 py-1 font-mono text-[10px] text-slate-300 backdrop-blur-md sm:flex tabular-nums">
-            <Crosshair className="h-3 w-3 text-sky-400" />
+            <Crosshair className="h-3 w-3 text-sky-400" aria-hidden="true" />
             <span>
               {hoverCoord.x}, {hoverCoord.y}, {hoverCoord.z}
             </span>
@@ -359,10 +366,13 @@ export function Viewport3D({ onEngineReady }: Viewport3DProps) {
 
       {/* WebGL2 Error Fallback Overlay */}
       {engineError && (
-        <div className="absolute inset-0 z-20 flex items-center justify-center bg-[#090b10]/92 p-6 backdrop-blur-sm">
+        <div
+          role="alert"
+          className="absolute inset-0 z-20 flex items-center justify-center bg-[#090b10]/92 p-6 backdrop-blur-sm select-text"
+        >
           <div className="max-w-md rounded-xl border border-rose-500/35 bg-[#0f131c] p-5 text-center shadow-2xl">
             <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-rose-500/15 text-rose-400">
-              <AlertTriangle className="h-5 w-5" />
+              <AlertTriangle className="h-5 w-5" aria-hidden="true" />
             </div>
             <h2 className="text-sm font-semibold text-slate-100">
               WebGL2 Renderer Unavailable

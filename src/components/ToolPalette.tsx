@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import type { ComponentType } from 'react';
 import {
   Box,
@@ -19,7 +20,7 @@ interface ToolDef {
   label: string;
   hotkey: string;
   description: string;
-  icon: ComponentType<{ className?: string }>;
+  icon: ComponentType<{ className?: string; 'aria-hidden'?: boolean }>;
 }
 
 const TOOLS: ToolDef[] = [
@@ -88,6 +89,7 @@ export function ToolPalette() {
   const clearBoxStart = useVoxelStore((s) => s.clearBoxStart);
   const clearScene = useVoxelStore((s) => s.clearScene);
 
+  const emissiveLabelId = useId();
   const isEmissiveOn = activeEmissive > 0.01;
 
   return (
@@ -105,7 +107,7 @@ export function ToolPalette() {
             <span className="font-mono text-[10px] text-slate-500">1–6</span>
           </div>
 
-          <div className="grid grid-cols-2 gap-1.5">
+          <div role="group" aria-label="Sculpt tools" className="grid grid-cols-2 gap-1.5">
             {TOOLS.map((tool) => {
               const Icon = tool.icon;
               const isActive = activeTool === tool.id;
@@ -114,6 +116,8 @@ export function ToolPalette() {
                   key={tool.id}
                   type="button"
                   onClick={() => setTool(tool.id)}
+                  aria-pressed={isActive}
+                  aria-keyshortcuts={tool.hotkey}
                   title={`${tool.label} [${tool.hotkey}] — ${tool.description}`}
                   className={`group flex items-center justify-between rounded-lg border px-2.5 py-2 text-left transition-all ${
                     isActive
@@ -123,6 +127,7 @@ export function ToolPalette() {
                 >
                   <span className="flex items-center gap-1.5 text-xs font-medium">
                     <Icon
+                      aria-hidden={true}
                       className={`h-3.5 w-3.5 shrink-0 ${
                         isActive ? 'text-amber-400' : 'text-slate-400 group-hover:text-slate-200'
                       }`}
@@ -130,6 +135,7 @@ export function ToolPalette() {
                     {tool.label}
                   </span>
                   <span
+                    aria-hidden="true"
                     className={`rounded px-1 py-0.5 font-mono text-[9px] leading-none ${
                       isActive
                         ? 'bg-amber-500/25 text-amber-200'
@@ -167,13 +173,13 @@ export function ToolPalette() {
         <section className="border-t border-white/[0.06] pt-3.5">
           <div className="mb-2 flex items-center justify-between">
             <h2 className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">
-              <FlipHorizontal2 className="h-3 w-3 text-sky-400" />
+              <FlipHorizontal2 className="h-3 w-3 text-sky-400" aria-hidden="true" />
               Mirror Symmetry
             </h2>
             <span className="font-mono text-[10px] text-slate-500">X Y Z</span>
           </div>
 
-          <div className="grid grid-cols-3 gap-1.5">
+          <div role="group" aria-label="Mirror symmetry axes" className="grid grid-cols-3 gap-1.5">
             {MIRROR_AXES.map(({ axis, label, dotColor }) => {
               const enabled = mirror[axis];
               return (
@@ -190,6 +196,7 @@ export function ToolPalette() {
                   }`}
                 >
                   <span
+                    aria-hidden="true"
                     className={`h-1.5 w-1.5 rounded-full ${dotColor} ${
                       enabled ? 'opacity-100' : 'opacity-40'
                     }`}
@@ -216,7 +223,7 @@ export function ToolPalette() {
             {/* Color picker row */}
             <div className="flex items-center gap-2.5">
               <label
-                className="relative flex h-9 w-11 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-md border border-white/20 shadow-inner"
+                className="relative flex h-9 w-11 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-md border border-white/20 shadow-inner has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#fbbf24]"
                 style={{
                   backgroundColor: activeColor,
                   boxShadow: isEmissiveOn
@@ -248,8 +255,12 @@ export function ToolPalette() {
 
             {/* Emissive toggle */}
             <div className="flex items-center justify-between border-t border-white/[0.06] pt-2">
-              <span className="flex items-center gap-1.5 text-xs text-slate-300">
+              <span
+                id={emissiveLabelId}
+                className="flex items-center gap-1.5 text-xs text-slate-300"
+              >
                 <Sparkles
+                  aria-hidden="true"
                   className={`h-3.5 w-3.5 ${
                     isEmissiveOn ? 'text-amber-400' : 'text-slate-500'
                   }`}
@@ -261,6 +272,7 @@ export function ToolPalette() {
                 type="button"
                 role="switch"
                 aria-checked={isEmissiveOn}
+                aria-labelledby={emissiveLabelId}
                 onClick={() => setEmissive(isEmissiveOn ? 0 : 0.95)}
                 className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition-colors ${
                   isEmissiveOn
@@ -269,6 +281,7 @@ export function ToolPalette() {
                 }`}
               >
                 <span
+                  aria-hidden="true"
                   className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow transition-transform ${
                     isEmissiveOn ? 'translate-x-4' : 'translate-x-0.5'
                   }`}
@@ -287,7 +300,7 @@ export function ToolPalette() {
             <span className="text-[10px] text-slate-500">16 Swatches</span>
           </div>
 
-          <div className="grid grid-cols-4 gap-2">
+          <div role="group" aria-label="Curated color swatches" className="grid grid-cols-4 gap-2">
             {CURATED_PALETTE.map((swatch) => {
               const swatchEmissive = swatch.emissive ?? 0;
               const isSelected =
@@ -300,13 +313,16 @@ export function ToolPalette() {
                   key={`${swatch.name}-${swatch.color}`}
                   type="button"
                   onClick={() => setColor(swatch.color, swatchEmissive)}
+                  aria-pressed={isSelected}
                   title={
                     hasGlow
                       ? `${swatch.name} (${swatch.color}) · Emissive Glow`
                       : `${swatch.name} (${swatch.color})`
                   }
-                  aria-label={swatch.name}
-                  className={`group relative h-8 w-full rounded-md transition-transform hover:scale-105 focus:outline-none ${
+                  aria-label={
+                    hasGlow ? `${swatch.name} (Emissive Glow)` : swatch.name
+                  }
+                  className={`group relative h-8 w-full rounded-md motion-safe:transition-transform motion-safe:hover:scale-105 ${
                     isSelected
                       ? 'ring-2 ring-amber-400 ring-offset-2 ring-offset-[#0f131c]'
                       : hasGlow
@@ -321,7 +337,10 @@ export function ToolPalette() {
                   }}
                 >
                   {hasGlow && (
-                    <span className="pointer-events-none absolute top-0.5 right-0.5 flex h-2.5 w-2.5 items-center justify-center rounded-full bg-black/55">
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-0.5 right-0.5 flex h-2.5 w-2.5 items-center justify-center rounded-full bg-black/55"
+                    >
                       <span className="h-1.5 w-1.5 rounded-full bg-amber-300" />
                     </span>
                   )}
@@ -340,7 +359,7 @@ export function ToolPalette() {
           disabled={voxelCount === 0}
           className="flex w-full items-center justify-center gap-2 rounded-lg border border-rose-500/25 bg-rose-500/10 px-3 py-2 text-xs font-medium text-rose-300 transition-colors hover:border-rose-400/50 hover:bg-rose-500/20 hover:text-rose-200 disabled:cursor-not-allowed disabled:opacity-40"
         >
-          <Trash2 className="h-3.5 w-3.5" />
+          <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
           Clear Canvas
         </button>
       </div>

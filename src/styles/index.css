@@ -2,9 +2,14 @@
 
 :root {
   color-scheme: dark;
+  accent-color: #f59e0b;
   --bg-forge: #090b10;
   --bg-panel: #0f131c;
   --bg-surface: #151b28;
+  --focus-ring: #fbbf24;
+  --scrollbar-thumb: #64748b;
+  --scrollbar-track: #0f131c;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
 html,
@@ -18,36 +23,240 @@ body,
   font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+::selection {
+  background: rgba(245, 158, 11, 0.32);
+  color: #f8fafc;
 }
 
-::-webkit-scrollbar-track {
-  background: transparent;
+/* Keyboard focus indicator with Forced Colors Mode safety */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
-::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.22);
-  border-radius: 9999px;
+@media (forced-colors: active) {
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
 }
 
+/* Screen-reader-only utility that reveals focusable content when focused/active */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Legacy WebKit scrollbar fallback only when standard scrollbar-color is unsupported */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+}
+
+/* Native range slider — cross-browser WebKit/Blink and Firefox pseudo-elements */
 input[type="range"].vf-slider {
+  --vf-track-height: 4px;
+  --vf-thumb-size: 14px;
+  --vf-slider-track: rgba(148, 163, 184, 0.32);
+  --vf-slider-fill: #f59e0b;
   -webkit-appearance: none;
   appearance: none;
-  height: 4px;
-  background: rgba(148, 163, 184, 0.22);
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].vf-slider:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+input[type="range"].vf-slider::-webkit-slider-runnable-track {
+  height: var(--vf-track-height);
+  border: 0;
   border-radius: 9999px;
-  outline: none;
+  background: linear-gradient(
+    to right,
+    var(--vf-slider-fill) var(--vf-slider-progress, 0%),
+    var(--vf-slider-track) var(--vf-slider-progress, 0%)
+  );
 }
 
 input[type="range"].vf-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 12px;
-  height: 12px;
+  width: var(--vf-thumb-size);
+  height: var(--vf-thumb-size);
+  margin-top: calc((var(--vf-track-height) - var(--vf-thumb-size)) / 2);
   border-radius: 9999px;
   background: #f59e0b;
   border: 2px solid #090b10;
   cursor: pointer;
+}
+
+input[type="range"].vf-slider::-moz-range-track {
+  height: var(--vf-track-height);
+  border: 0;
+  border-radius: 9999px;
+  background: var(--vf-slider-track);
+}
+
+input[type="range"].vf-slider::-moz-range-progress {
+  height: var(--vf-track-height);
+  border-radius: 9999px;
+  background: var(--vf-slider-fill);
+}
+
+input[type="range"].vf-slider::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--vf-thumb-size);
+  height: var(--vf-thumb-size);
+  border-radius: 9999px;
+  background: #f59e0b;
+  border: 2px solid #090b10;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  input[type="range"].vf-slider::-webkit-slider-thumb {
+    transition: transform 140ms ease-out, background-color 140ms ease-out;
+  }
+
+  input[type="range"].vf-slider:hover::-webkit-slider-thumb {
+    transform: scale(1.12);
+    background: #fbbf24;
+  }
+
+  input[type="range"].vf-slider::-moz-range-thumb {
+    transition: transform 140ms ease-out, background-color 140ms ease-out;
+  }
+
+  input[type="range"].vf-slider:hover::-moz-range-thumb {
+    transform: scale(1.12);
+    background: #fbbf24;
+  }
+}
+
+/* Native top-layer modal dialog */
+dialog.mwg-dialog {
+  margin: auto;
+  padding: 0;
+  width: min(var(--mwg-dialog-max-width, 36rem), calc(100vw - 2rem));
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100dvh - 2rem);
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 0.75rem;
+  background-color: var(--bg-panel);
+  color: #f1f5f9;
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.8);
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 180ms;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.mwg-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  opacity: 1;
+}
+
+@starting-style {
+  dialog.mwg-dialog[open] {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.mwg-dialog {
+    transform: scale(0.96);
+  }
+
+  dialog.mwg-dialog[open] {
+    transform: scale(1);
+  }
+
+  @starting-style {
+    dialog.mwg-dialog[open] {
+      transform: scale(0.96);
+    }
+  }
+}
+
+dialog.mwg-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.mwg-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgb(0 0 0 / 0);
+  backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 180ms;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.mwg-dialog[open]::backdrop {
+  background-color: rgb(3 6 12 / 0.74);
+  backdrop-filter: blur(4px);
+}
+
+@starting-style {
+  dialog.mwg-dialog[open]::backdrop {
+    background-color: rgb(0 0 0 / 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.mwg-dialog,
+  dialog.mwg-dialog::backdrop {
+    transition-duration: 80ms;
+  }
+}
+
+/* Native top-layer manual popover for toast notifications */
+.mwg-toast-region[popover] {
+  position: fixed;
+  inset: auto 1rem 1rem auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  overflow: visible;
+  pointer-events: none;
+  max-width: min(360px, calc(100vw - 2rem));
+}
+
+.mwg-toast-region[popover]:popover-open {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }

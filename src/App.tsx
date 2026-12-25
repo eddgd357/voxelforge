@@ -51,18 +51,14 @@ export default function App() {
   // Global keyboard shortcuts
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.isComposing || e.keyCode === 229) {
+        return;
+      }
+
       const state = useVoxelStore.getState();
 
       if (e.key === 'Escape') {
-        if (state.exportOpen) {
-          state.setExportOpen(false);
-          return;
-        }
-        if (state.shortcutsOpen) {
-          state.setShortcutsOpen(false);
-          return;
-        }
-        if (state.boxStart) {
+        if (!state.exportOpen && !state.shortcutsOpen && state.boxStart) {
           state.clearBoxStart();
           state.addToast('Cancelled Box Fill anchor', 'info');
         }

@@ -68,6 +68,8 @@ export interface VoxelStoreState {
   setShortcutsOpen: (open: boolean) => void;
   addToast: (message: string, kind?: ToastKind) => void;
   removeToast: (id: string) => void;
+  pauseToast: (id: string) => void;
+  resumeToast: (id: string) => void;
 }
 
 function buildInitialBoot(): {
@@ -509,5 +511,25 @@ export const useVoxelStore = create<VoxelStoreState>((set, get) => ({
     set((state) => ({
       toasts: state.toasts.filter((t) => t.id !== id),
     }));
+  },
+
+  pauseToast: (id) => {
+    const existing = toastTimers.get(id);
+    if (existing !== undefined) {
+      clearTimeout(existing);
+      toastTimers.delete(id);
+    }
+  },
+
+  resumeToast: (id) => {
+    if (toastTimers.has(id)) return;
+    const exists = get().toasts.some((t) => t.id === id);
+    if (!exists) return;
+
+    const timer = setTimeout(() => {
+      toastTimers.delete(id);
+      get().removeToast(id);
+    }, 3400);
+    toastTimers.set(id, timer);
   },
 }));

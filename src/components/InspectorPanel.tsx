@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import {
   Activity,
   Compass,
@@ -31,6 +32,9 @@ function SliderRow({
   displayValue,
   onChange,
 }: SliderRowProps) {
+  const progressPct =
+    max > min ? Math.max(0, Math.min(100, ((value - min) / (max - min)) * 100)) : 0;
+
   return (
     <div className="space-y-1">
       <div className="flex items-center justify-between text-[11px]">
@@ -48,7 +52,9 @@ function SliderRow({
         max={max}
         step={step}
         value={value}
+        aria-valuetext={displayValue}
         onChange={(e) => onChange(Number(e.target.value))}
+        style={{ '--vf-slider-progress': `${progressPct}%` } as CSSProperties}
         className="vf-slider w-full"
       />
     </div>
@@ -77,13 +83,14 @@ function ToggleRow({ label, checked, onToggle, icon }: ToggleRowProps) {
     >
       <span className="flex items-center gap-1.5">
         {icon === 'grid' ? (
-          <Grid3X3 className="h-3 w-3" />
+          <Grid3X3 className="h-3 w-3" aria-hidden="true" />
         ) : (
-          <Orbit className="h-3 w-3" />
+          <Orbit className="h-3 w-3" aria-hidden="true" />
         )}
         {label}
       </span>
       <span
+        aria-hidden="true"
         className={`h-1.5 w-1.5 rounded-full ${
           checked ? 'bg-sky-400 shadow-[0_0_8px_#38bdf8]' : 'bg-slate-600'
         }`}
@@ -112,10 +119,10 @@ export function InspectorPanel() {
         <section>
           <div className="mb-2.5 flex items-center justify-between">
             <h2 className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">
-              <Sun className="h-3 w-3 text-amber-400" />
+              <Sun className="h-3 w-3 text-amber-400" aria-hidden="true" />
               Lighting &amp; Atmosphere
             </h2>
-            <Compass className="h-3 w-3 text-slate-500" />
+            <Compass className="h-3 w-3 text-slate-500" aria-hidden="true" />
           </div>
 
           <div className="space-y-3 rounded-lg border border-white/[0.07] bg-[#151b28] p-3">
@@ -186,7 +193,7 @@ export function InspectorPanel() {
         <section className="border-t border-white/[0.06] pt-3.5">
           <div className="mb-2 flex items-center justify-between">
             <h2 className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">
-              <Activity className="h-3 w-3 text-sky-400" />
+              <Activity className="h-3 w-3 text-sky-400" aria-hidden="true" />
               Greedy Meshing Engine
             </h2>
             <span className="rounded bg-sky-500/15 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-sky-300 tabular-nums">
@@ -233,7 +240,14 @@ export function InspectorPanel() {
                   {reductionClamped.toFixed(1)}% reduced
                 </span>
               </div>
-              <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#090b10]">
+              <div
+                role="progressbar"
+                aria-label="Greedy meshing quad savings"
+                aria-valuenow={Math.round(reductionClamped)}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                className="h-1.5 w-full overflow-hidden rounded-full bg-[#090b10]"
+              >
                 <div
                   className="h-full rounded-full bg-gradient-to-r from-sky-400 to-amber-400 transition-all duration-300"
                   style={{ width: `${reductionClamped}%` }}
@@ -247,7 +261,7 @@ export function InspectorPanel() {
         <section className="border-t border-white/[0.06] pt-3.5">
           <div className="mb-2 flex items-center justify-between">
             <h2 className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">
-              <Layers className="h-3 w-3 text-amber-400" />
+              <Layers className="h-3 w-3 text-amber-400" aria-hidden="true" />
               Procedural Scenes
             </h2>
             <span className="text-[10px] text-slate-500">
@@ -263,6 +277,7 @@ export function InspectorPanel() {
                   key={preset.id}
                   type="button"
                   onClick={() => loadPreset(preset.id)}
+                  aria-pressed={isActive}
                   className={`group flex flex-col rounded-lg border px-2.5 py-2 text-left transition-all ${
                     isActive
                       ? 'border-amber-500/60 bg-amber-500/12 shadow-[0_0_16px_rgba(245,158,11,0.1)]'
@@ -278,7 +293,10 @@ export function InspectorPanel() {
                       }`}
                     >
                       {isActive && (
-                        <Sparkles className="h-3 w-3 shrink-0 text-amber-400" />
+                        <Sparkles
+                          className="h-3 w-3 shrink-0 text-amber-400"
+                          aria-hidden="true"
+                        />
                       )}
                       <span className="truncate">{preset.name}</span>
                     </span>

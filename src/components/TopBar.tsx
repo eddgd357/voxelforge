@@ -51,13 +51,13 @@ const MOOD_PRESETS: Array<{
 function MoodIcon({ mood }: { mood: LightingMood }) {
   switch (mood) {
     case 'daylight':
-      return <Sun className="h-3 w-3" />;
+      return <Sun className="h-3 w-3" aria-hidden="true" />;
     case 'golden':
-      return <Sunset className="h-3 w-3" />;
+      return <Sunset className="h-3 w-3" aria-hidden="true" />;
     case 'winterNight':
-      return <Moon className="h-3 w-3" />;
+      return <Moon className="h-3 w-3" aria-hidden="true" />;
     case 'cyberStudio':
-      return <Sparkles className="h-3 w-3" />;
+      return <Sparkles className="h-3 w-3" aria-hidden="true" />;
   }
 }
 
@@ -145,16 +145,16 @@ export function TopBar({ onResetView }: TopBarProps) {
         <div className="flex shrink-0 items-center gap-2">
           <VoxelPrismLogo />
           <div className="flex items-baseline gap-1.5">
-            <span className="text-sm font-semibold tracking-tight text-slate-100">
+            <h1 className="text-sm font-semibold tracking-tight text-slate-100">
               Voxel<span className="text-amber-400">Forge</span>
-            </span>
+            </h1>
             <span className="rounded border border-sky-400/25 bg-sky-400/10 px-1.5 py-0.5 font-mono text-[9px] font-medium text-sky-300">
               v1.0.0
             </span>
           </div>
         </div>
 
-        <div className="h-5 w-px shrink-0 bg-white/10" />
+        <div className="h-5 w-px shrink-0 bg-white/10" aria-hidden="true" />
 
         {/* Scene Preset Dropdown */}
         <div className="relative flex items-center">
@@ -166,7 +166,7 @@ export function TopBar({ onResetView }: TopBarProps) {
                 loadPreset(e.target.value);
               }
             }}
-            className="h-7 w-[176px] cursor-pointer appearance-none rounded-md border border-white/10 bg-[#151b28] pr-7 pl-2.5 text-xs font-medium text-slate-200 transition-colors hover:border-white/20 focus:border-amber-400/60 focus:outline-none"
+            className="h-7 w-[176px] cursor-pointer appearance-none rounded-md border border-white/10 bg-[#151b28] pr-7 pl-2.5 text-xs font-medium text-slate-200 transition-colors hover:border-white/20 focus:border-amber-400/60"
           >
             {!activePresetId && (
               <option value="__custom__" className="bg-[#0f131c] text-slate-200">
@@ -183,7 +183,10 @@ export function TopBar({ onResetView }: TopBarProps) {
               </option>
             ))}
           </select>
-          <ChevronDown className="pointer-events-none absolute right-2 h-3.5 w-3.5 text-slate-400" />
+          <ChevronDown
+            className="pointer-events-none absolute right-2 h-3.5 w-3.5 text-slate-400"
+            aria-hidden="true"
+          />
         </div>
       </div>
 
@@ -222,6 +225,7 @@ export function TopBar({ onResetView }: TopBarProps) {
           type="button"
           onClick={() => updateLighting({ autoRotate: !lighting.autoRotate })}
           aria-pressed={lighting.autoRotate}
+          aria-label="Turntable"
           title="Toggle Turntable Auto-Rotate (T)"
           className={`flex h-7 items-center gap-1.5 rounded-md border px-2 text-xs font-medium transition-colors ${
             lighting.autoRotate
@@ -229,21 +233,25 @@ export function TopBar({ onResetView }: TopBarProps) {
               : 'border-white/[0.08] bg-[#151b28] text-slate-300 hover:border-white/20 hover:text-slate-100'
           }`}
         >
-          <Orbit className={`h-3.5 w-3.5 ${lighting.autoRotate ? 'animate-spin' : ''}`} />
+          <Orbit
+            className={`h-3.5 w-3.5 ${lighting.autoRotate ? 'motion-safe:animate-spin' : ''}`}
+            aria-hidden="true"
+          />
           <span className="hidden xl:inline">Turntable</span>
         </button>
 
         <button
           type="button"
           onClick={onResetView}
+          aria-label="Reset camera view"
           title="Reset Camera View (R)"
           className="flex h-7 items-center gap-1 rounded-md border border-white/[0.08] bg-[#151b28] px-2 text-xs font-medium text-slate-300 transition-colors hover:border-white/20 hover:text-slate-100"
         >
-          <Focus className="h-3.5 w-3.5" />
+          <Focus className="h-3.5 w-3.5" aria-hidden="true" />
           <span className="hidden xl:inline">Reset</span>
         </button>
 
-        <div className="mx-0.5 h-5 w-px bg-white/10" />
+        <div className="mx-0.5 h-5 w-px bg-white/10" aria-hidden="true" />
 
         <button
           type="button"
@@ -253,7 +261,7 @@ export function TopBar({ onResetView }: TopBarProps) {
           aria-label="Undo"
           className="flex h-7 w-7 items-center justify-center rounded-md border border-white/[0.08] bg-[#151b28] text-slate-300 transition-colors hover:border-white/20 hover:text-slate-100 disabled:cursor-not-allowed disabled:opacity-35"
         >
-          <Undo2 className="h-3.5 w-3.5" />
+          <Undo2 className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
 
         <button
@@ -264,10 +272,10 @@ export function TopBar({ onResetView }: TopBarProps) {
           aria-label="Redo"
           className="flex h-7 w-7 items-center justify-center rounded-md border border-white/[0.08] bg-[#151b28] text-slate-300 transition-colors hover:border-white/20 hover:text-slate-100 disabled:cursor-not-allowed disabled:opacity-35"
         >
-          <Redo2 className="h-3.5 w-3.5" />
+          <Redo2 className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
 
-        <div className="mx-0.5 h-5 w-px bg-white/10" />
+        <div className="mx-0.5 h-5 w-px bg-white/10" aria-hidden="true" />
 
         <button
           type="button"
@@ -275,7 +283,7 @@ export function TopBar({ onResetView }: TopBarProps) {
           title="Copy shareable scene URL"
           className="flex h-7 items-center gap-1.5 rounded-md border border-white/[0.08] bg-[#151b28] px-2.5 text-xs font-medium text-slate-200 transition-colors hover:border-sky-400/40 hover:text-sky-300"
         >
-          <Share2 className="h-3.5 w-3.5" />
+          <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Share</span>
         </button>
 
@@ -285,7 +293,7 @@ export function TopBar({ onResetView }: TopBarProps) {
           title="Export GLB, OBJ, PLY, PNG, JSON (Ctrl+E)"
           className="flex h-7 items-center gap-1.5 rounded-md bg-amber-500 px-2.5 text-xs font-semibold text-[#090b10] shadow-sm shadow-amber-500/20 transition-colors hover:bg-amber-400"
         >
-          <Download className="h-3.5 w-3.5" />
+          <Download className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Export</span>
         </button>
 
@@ -296,7 +304,7 @@ export function TopBar({ onResetView }: TopBarProps) {
           aria-label="Keyboard Shortcuts"
           className="flex h-7 w-7 items-center justify-center rounded-md border border-white/[0.08] bg-[#151b28] text-slate-300 transition-colors hover:border-amber-400/40 hover:text-amber-300"
         >
-          <HelpCircle className="h-3.5 w-3.5" />
+          <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
       </div>
     </header>
