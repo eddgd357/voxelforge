@@ -60,7 +60,7 @@ representative at an online or offline event.
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
 reported to the community leaders responsible for enforcement via the repository
-maintainers at `https://github.com/<owner>/voxelforge/security/advisories` or by
+maintainers at `https://github.com/eddgd357/voxelforge/security/advisories` or by
 contacting the project maintainers directly through the repository's community
 channels.
 

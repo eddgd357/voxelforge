@@ -49,5 +49,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     `SECURITY.md`, `LICENSE` (MIT), GitHub Actions CI & Pages deployment
     workflows, and issue/PR templates.
 
-[Unreleased]: https://github.com/<owner>/voxelforge/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/<owner>/voxelforge/releases/tag/v1.0.0
+[Unreleased]: https://github.com/eddgd357/voxelforge/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/eddgd357/voxelforge/releases/tag/v1.0.0

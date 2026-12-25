@@ -16,7 +16,7 @@ welcome.
 ### Local Setup
 
 ```bash
-git clone https://github.com/<owner>/voxelforge.git
+git clone https://github.com/eddgd357/voxelforge.git
 cd voxelforge
 pnpm install
 ```
@@ -65,8 +65,8 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for deeper technical details.
   `tsconfig.cli.json` compiles cleanly to CommonJS.
 - **Pure, idiomatic English**: Write all UI copy, CLI output, code comments,
   commit messages, and documentation in clear English.
-- **No hardcoded local paths or personal identifiers**: Use repository-relative
-  paths and `https://github.com/<owner>/voxelforge` placeholders in docs.
+- **No hardcoded local paths**: Use repository-relative paths in docs, fixtures,
+  and tests.
 - **Deterministic tests**: Add unit tests in `tests/` for new meshing rules,
   validation edge cases, exporters, presets, or CLI flags.
 

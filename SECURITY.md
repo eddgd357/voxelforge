@@ -33,7 +33,7 @@ issue.
 
 Instead, report it privately using GitHub Security Advisories:
 
-- `https://github.com/<owner>/voxelforge/security/advisories/new`
+- `https://github.com/eddgd357/voxelforge/security/advisories/new`
 
 Please include:
 

@@ -6,7 +6,7 @@
 
 **Local-first 3D voxel sculpting studio, 6-axis Greedy Mesher with baked Ambient Occlusion, raw WebGL2 shadow-mapped renderer, and zero-dependency Node.js CLI for GLB / OBJ / PLY export.**
 
-[![CI](https://img.shields.io/github/actions/workflow/status/%3Cowner%3E/voxelforge/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/<owner>/voxelforge/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/eddgd357/voxelforge/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/eddgd357/voxelforge/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b.svg?style=flat-square)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178c6.svg?style=flat-square&logo=typescript&logoColor=white)](tsconfig.json)
 [![WebGL2](https://img.shields.io/badge/Renderer-Raw%20WebGL2-38bdf8.svg?style=flat-square)](src/renderer/VoxelWebGL2Engine.ts)
@@ -90,7 +90,7 @@ chunk layout.
 ### Install & Launch the 3D Studio
 
 ```bash
-git clone https://github.com/<owner>/voxelforge.git
+git clone https://github.com/eddgd357/voxelforge.git
 cd voxelforge
 pnpm install
 pnpm dev
