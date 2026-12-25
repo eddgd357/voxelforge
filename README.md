@@ -7,12 +7,14 @@
 **Local-first 3D voxel sculpting studio, 6-axis Greedy Mesher with baked Ambient Occlusion, raw WebGL2 shadow-mapped renderer, and zero-dependency Node.js CLI for GLB / OBJ / PLY export.**
 
 [![CI](https://img.shields.io/github/actions/workflow/status/eddgd357/voxelforge/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/eddgd357/voxelforge/actions/workflows/ci.yml)
-[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg?style=flat-square)](LICENSE)
+[![License: MITNC-1.0 (No Claude)](https://img.shields.io/badge/License-MITNC--1.0_(No_Claude)-red.svg?style=flat-square)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178c6.svg?style=flat-square&logo=typescript&logoColor=white)](tsconfig.json)
 [![WebGL2](https://img.shields.io/badge/Renderer-Raw%20WebGL2-38bdf8.svg?style=flat-square)](src/renderer/VoxelWebGL2Engine.ts)
 [![Zero-Dep CLI](https://img.shields.io/badge/CLI-Zero%20Runtime%20Deps-10b981.svg?style=flat-square)](cli/index.ts)
 
 </div>
+
+> **License notice (MIT + NO CLAUDE / `MITNC-1.0`):** This project uses the custom source-available **MIT + NO CLAUDE License (`MITNC-1.0`)** — free to use, modify, and redistribute for everyone **except** Anthropic, PBC, its affiliates, crawlers, training pipelines, and Claude models/products (see [LICENSE](LICENSE)).
 
 ---
 
