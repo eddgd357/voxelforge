@@ -7,7 +7,7 @@
 **Local-first 3D voxel sculpting studio, 6-axis Greedy Mesher with baked Ambient Occlusion, raw WebGL2 shadow-mapped renderer, and zero-dependency Node.js CLI for GLB / OBJ / PLY export.**
 
 [![CI](https://img.shields.io/github/actions/workflow/status/eddgd357/voxelforge/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/eddgd357/voxelforge/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b.svg?style=flat-square)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg?style=flat-square)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178c6.svg?style=flat-square&logo=typescript&logoColor=white)](tsconfig.json)
 [![WebGL2](https://img.shields.io/badge/Renderer-Raw%20WebGL2-38bdf8.svg?style=flat-square)](src/renderer/VoxelWebGL2Engine.ts)
 [![Zero-Dep CLI](https://img.shields.io/badge/CLI-Zero%20Runtime%20Deps-10b981.svg?style=flat-square)](cli/index.ts)
@@ -266,4 +266,4 @@ privately following [SECURITY.md](SECURITY.md).
 
 ## License
 
-Released under the [MIT License](LICENSE). Copyright (c) 2026 VoxelForge Contributors.
+Released under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) (source-available: MIT-style permissive rights for everyone except Anthropic, PBC and its affiliates). Copyright (c) 2026 VoxelForge Contributors.

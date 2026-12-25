@@ -2,7 +2,7 @@
   "name": "voxelforge",
   "version": "1.0.0",
   "description": "Local-first 3D voxel sculpting, Greedy Meshing, baked ambient occlusion, shadow-mapped WebGL2 lighting, and GLB/OBJ/PLY model export studio.",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "keywords": [
     "voxel",
     "3d-modeling",
